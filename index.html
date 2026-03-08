@@ -127,7 +127,8 @@ for (const [code, values] of Object.entries(DATA.countries)) {
     borderDash: [],
     pointRadius: 0,
     tension: 0.1,
-    spanGaps: true
+    spanGaps: true,
+    yAxisID: code === 'Germany' ? 'y1' : 'y'
   });
 }
 
@@ -141,7 +142,8 @@ datasets.push({
   borderDash: [6, 3],
   pointRadius: 0,
   tension: 0.1,
-  spanGaps: true
+  spanGaps: true,
+  yAxisID: 'y'
 });
 
 // Silver dataset
@@ -154,7 +156,8 @@ datasets.push({
   borderDash: [6, 3],
   pointRadius: 0,
   tension: 0.1,
-  spanGaps: true
+  spanGaps: true,
+  yAxisID: 'y'
 });
 
 const ctx = document.getElementById('cpiChart').getContext('2d');
@@ -208,7 +211,30 @@ const chart = new Chart(ctx, {
       },
       y: {
         type: 'logarithmic',
-        min: 1,
+        position: 'left',
+        min: 10,
+        max: 2000000,
+        ticks: {
+          color: '#aaa',
+          callback: function(value) {
+            if (value >= 1e6) return (value / 1e6).toFixed(0) + 'M';
+            if (value >= 1e3) return (value / 1e3).toFixed(0) + 'k';
+            return value;
+          }
+        },
+        grid: {
+          color: 'rgba(255,255,255,0.08)'
+        },
+        title: {
+          display: true,
+          text: 'Indeksi (1870 = 100, logaritminen)',
+          color: '#aaa'
+        }
+      },
+      y1: {
+        type: 'logarithmic',
+        position: 'right',
+        min: 10,
         ticks: {
           color: '#aaa',
           callback: function(value) {
@@ -221,11 +247,11 @@ const chart = new Chart(ctx, {
           }
         },
         grid: {
-          color: 'rgba(255,255,255,0.08)'
+          drawOnChartArea: false
         },
         title: {
           display: true,
-          text: 'Indeksi (1870 = 100, logaritminen)',
+          text: 'Saksa',
           color: '#aaa'
         }
       }
