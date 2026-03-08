@@ -54,6 +54,9 @@
   .legend-line.dashed {
     border-top-style: dashed;
   }
+  .legend-line.dotted {
+    border-top-style: dotted;
+  }
   .legend-line.thick {
     border-top-width: 3px;
   }
@@ -124,7 +127,7 @@ for (const [code, values] of Object.entries(DATA.countries)) {
     borderColor: COLORS[code],
     backgroundColor: COLORS[code],
     borderWidth: code === 'Finland' ? 3 : 1.5,
-    borderDash: [],
+    borderDash: (code === 'UK' || code === 'Norway') ? [2, 2] : [],
     pointRadius: 0,
     tension: 0.1,
     spanGaps: true,
@@ -276,7 +279,11 @@ datasets.forEach(function(ds, i) {
   const line = document.createElement('div');
   line.className = 'legend-line';
   if (ds.borderDash && ds.borderDash.length > 0) {
-    line.classList.add('dashed');
+    if (ds.borderDash[0] === 2 && ds.borderDash[1] === 2) {
+      line.classList.add('dotted');
+    } else {
+      line.classList.add('dashed');
+    }
   }
   if (ds.borderWidth >= 3) {
     line.classList.add('thick');
